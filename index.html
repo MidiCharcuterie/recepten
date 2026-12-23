@@ -812,6 +812,7 @@ function start(){
  :need==='maps'?`<h2>Welk receptenboek wil je openen?</h2><div style="display:grid;gap:10px">${maps.map(m=>`<button data-a="dbxmap" data-i="${esc(m)}" style="overflow-wrap:anywhere">${esc(m||'Hoofdmap')}</button>`).join('')}</div>`
  :need==='perm'?`<h2>Open je receptenmap</h2><p>De browser vraagt één keer per bezoek of deze pagina in je map mag lezen en bewaren.</p><button class="main" data-a="opendir">Map openen</button>`
  :DBX_KEY?`<h2>Verbind met Dropbox</h2><p>Je recepten en foto's staan in je eigen Dropbox. Je meldt je één keer aan op dit toestel.</p><button class="main" data-a="dbx">Verbinden met Dropbox</button>`
+ :location.protocol==='https:'&&!can?`<h2>Bijna klaar</h2><p>De koppeling met Dropbox wordt nog ingesteld. Daarna zie je hier je recepten.</p>`
  :can?`<h2>Waar staan je recepten?</h2><p>Kies de map “Recepten tool” in je Dropbox. Recepten, sterren en foto's worden daar bewaard. De browser onthoudt de map.</p><button class="main" data-a="pickdir">Receptenmap kiezen</button>`
  :`<h2>Open dit bestand op je pc</h2><p>Deze browser kan niet bewaren in een Dropbox-map. Open het bestand op je pc in Chrome of Edge.</p>`}</div></section>`;
 }
